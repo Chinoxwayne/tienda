@@ -1,0 +1,132 @@
+
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: Chinoxwayne/tienda
+  branch: main
+  auth_methods:
+    - token
+
+media_folder: /images
+public_folder: /images
+
+collections:
+
+  # PRODUCTOS
+  - name: productos
+    label: Productos
+    label_singular: Producto
+    file: products.json
+    format: json
+    fields:
+      - name: name
+        label: Nombre del producto
+        widget: string
+
+      - name: price
+        label: Precio (RD$)
+        widget: number
+
+      - name: cat
+        label: Categoría
+        widget: select
+        options:
+          - Maquillaje
+          - Skincare
+          - Cuidado y fragancias
+
+      - name: desc
+        label: Descripción
+        widget: text
+        required: false
+
+      - name: img
+        label: Foto principal
+        widget: image
+        required: false
+
+      - name: extras
+        label: Fotos adicionales
+        widget: list
+        field:
+          name: foto
+          label: Imagen
+          widget: image
+
+      - name: tonos
+        label: Tonos del producto
+        widget: list
+        fields:
+          - name: nombre
+            label: Nombre del tono
+            widget: string
+
+          - name: img
+            label: Imagen del tono
+            widget: image
+
+          - name: color
+            label: Color hexadecimal
+            widget: string
+            required: false
+
+          - name: disponible
+            label: Disponible
+            widget: boolean
+            default: true
+
+      - name: secciones
+        label: Información adicional
+        widget: list
+        fields:
+          - name: titulo
+            label: Título
+            widget: string
+
+          - name: texto
+            label: Contenido
+            widget: text
+
+      - name: disponible
+        label: Producto disponible
+        widget: boolean
+        default: true
+
+      - name: id
+        label: Código del producto
+        widget: string
+        required: false
+
+  # IMÁGENES DE LA TIENDA
+  - name: configuracion
+    label: Configuración de la tienda
+    files:
+      - name: imagenes
+        label: Imágenes de la página
+        file: site.json
+        format: json
+        fields:
+          - name: imagen_rutina
+            label: Imagen principal
+            widget: image
+
+          - name: cat_maquillaje
+            label: Imagen categoría Maquillaje
+            widget: image
+            required: false
+
+          - name: cat_skincare
+            label: Imagen categoría Skincare
+            widget: image
+            required: false
+
+          - name: cat_cremas
+            label: Imagen categoría Cremas
+            widget: image
+            required: false
+
+          - name: cat_accesorios
+            label: Imagen categoría Accesorios
+            widget: image
+            required: false
